@@ -25,8 +25,8 @@
         var ctx = canvas.getContext("2d")
 
         // Player variables
-        var player = new Image();
-        player.src = "car (final).png"
+        const img = new Image();
+        img.src = "car (final).png"
         
         var x = 360;
         var y = 400;
@@ -112,7 +112,9 @@
             ctx.fillRect(200, 0, 400, 800);
 
             // Player
-            ctx.drawImage(player, x, y);
+            img.onload = () => {
+                ctx.drawImage(img, 360, 400); 
+            }
 
              // Obstacles
             ctx.fillStyle = "#e74c3c";
