@@ -25,6 +25,9 @@
         var ctx = canvas.getContext("2d")
 
         // Player variables
+        var player = new Image();
+        img.src = "car (final).png"
+        
         var x = 360;
         var y = 400;
         var step = 120;
@@ -109,8 +112,7 @@
             ctx.fillRect(200, 0, 400, 800);
 
             // Player
-            ctx.fillStyle = "royalblue";
-            ctx.fillRect(x, y, 75, 125);
+            ctx.drawImage(player, x, y);
 
              // Obstacles
             ctx.fillStyle = "#e74c3c";
