@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OUT OF MY LANE</title>
+<meta name="LUCAS PAS KEVIN" content="GAME">
+<meta name="description" content="OUT OF MY LANE Game">
+</head>
+
+<style>
+    
+</style>
+
+
+
+<body bgcolor="#a8c5e7">
+<!-- My page starts here. Comments like this are not shown. -->
+<h2 style="text-align: center;">OUT OF MY LANE</h2>
+
+
+<p style="text-align: center;" class="spaced-line"> 
+    <font color="#00A848">Controls:</font></p>
+
+<p class="spaced-line"> "A" | Arrow Left - MOVE LEFT </p>
+<p>"D" | Arrow Right - MOVE RIGHT </p>
+
+
+<style>
+    .spaced-line {
+        margin-bottom: -10px;
+    }
+
+</style>
+
+
+
+<style>
+
+body {
+
+    margin: 0;
+    height: 150vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Horizontal center */
+    align-items: center;     /* Vertical center */
+
+}
+
+</style>
+
+  <!-- Add a border with CSS so you can see the empty canvas -->
+  <canvas id="myCanvas" width="800" height="800" style="border: 2px solid black;"></canvas>
+
+<script>
+// PUT GAME HERE
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+        ctx.font = "bold 20px Arial";
+    ctx.fillStyle = "red";
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+
+    ctx.fillText("Play Here", canvas.width / 2, canvas.height / 1);
+
+</script>
+
+
+
+
+<p style="font-size: 24px;"> Rules: Dodge the obstacles. Survive as long as you can</p>
+</body>
+</html>
