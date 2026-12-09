@@ -7,13 +7,57 @@
 </head>
 
 <style>
-    
+      <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    /* 1. Full-screen loading cover */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    /* 2. Class added by JS to fade the loader out */
+    #loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THE LOADING SCREEN -->
+  <div id="loader">
+    <video id="intro-video" src="cartest_01.mp4" autoplay muted playsinline width="400"></video>
+    <p>Loading...</p>
+  </div>
+
+  <script>
+    const loader = document.getElementById("loader");
+    const video = document.getElementById("intro-video");
+
+    // Fade out as soon as the video finishes playing
+    video.addEventListener("ended", () => {
+      loader.classList.add("fade-out");
+    });
+  </script>
 </style>
 
 
 
 <body bgcolor="#a8c5e7">
 <!-- My page starts here. Comments like this are not shown. -->
+
 <h2 
 style="text-align: center; margin-top: 30px; margin-bottom: 20px;">OUT OF MY LANE</h2>
 <div class="middle-row">
@@ -50,6 +94,7 @@ body {
 
   <canvas id="myCanvas" width="400" height="400" style="border: 2px solid black;"></canvas>
 
+
 <script>
 // PUT GAME HERE
     const canvas = document.getElementById("myCanvas");
@@ -69,5 +114,15 @@ body {
 
 
 <p style="font-size: 24px;"> Rules: Dodge the obstacles. Survive as long as you can</p>
+
+
+
+<details>
+    <summary>Credits</summary>
+    1. Lucas - Game Design, Programming, Graphics, Sound Design
+    2. Kevin - Game Design, Programming, Graphics, Sound Design
+    3. Pas - Game Design, Programming, Graphics, Sound Design
+</details>
+
 </body>
 </html>
