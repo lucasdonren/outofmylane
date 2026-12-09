@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset="UTF-8">
+    <title>Out of my Lane</title>
+    <style> 
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    </style>
+</head>
+<body onload="Init()">
+
+    <canvas id="myCanvas" width="800" height="800"
+            style="border: 2px solid #000000; background-color: #bcbcbc;">
+        Sorry, your browser does not support canvas.
+    </canvas>
+
+    <button id="myBtn" hidden style="position: absolute; top: 600px; left: 750px; width: 200px; height: 100px; font-size: 30px;">
+        Try again
+    </button>
+
+    <script>
+        // Canvas variables
+        var canvas;
+        var ctx;
+
+        // Player variables
+        var img;
+        var x = 360;
+        var y = 400;
+        var step = 120;
+        var canMoveLeft = Boolean
+        var canMoveRight = Boolean
+
+        // Obstacle variables
+        const obstacleTemplates = [
+            { x: 200, width: 266, height: 30, shape: 'big1', color: '#e74c3c' },
+            { x: 333, width: 266, height: 30, shape: 'big2', color: '#e74c3c' },
+            { x: 200, width: 133, height: 30, shape: 'small1', color: '#e74c3c' },
+            { x: 333, width: 133, height: 30, shape: 'small2', color: '#e74c3c' },
+            { x: 466, width: 133, height: 30, shape: 'small3', color: '#e74c3c' }
+        ]
+
+        const obstacles = []
+        const obstacleSpeed = 25; // Pixels per frame
+        const spawnInterval = 100; // Frames between new obstacles
+        let frameCount = 0;
+
+        // Game variables
+        var score = 0;
+        var areatime = 0;
+        var bgimgarea = 1;
+        var citybg;
+        var forestbg;
+        let bgy = 0;
+        const scrollSpeed = 25;
+        let isGameOver = false;
+        let animationId;
+        var area = 1
+
+        var loop = setInterval(gameLoop, 30);
+        var timer = setInterval(function() { score++; }, 100);
+        var timer2 = setInterval(function() { areatime++; }, 100);
+
+        window.addEventListener("keydown", KeyDown)
+
+        function Init() {
+            // Canvas initialization
+            canvas = document.getElementById("myCanvas");
+            ctx = canvas.getContext("2d");
+
+            // Show player
+            img = new Image();
+            img.src = "car (final).png";
+
+            //Show background
+            citybg = new Image();
+            citybg.src = "city background.png";
+
+            forestbg = new Image();
+            forestbg.src = "forest background.png";
+
+            desertbg = new Image();
+            desertbg.src = "desert background.png";
+
+            // Listen for inputs
+            window.addEventListener("keydown", KeyDown);
+        }
+
+        // Player movement (inputs)
+        function KeyDown(event) 
+        {
+            // Stay on the road
+            if (x < 480) {canMoveRight = true}
+            else {canMoveRight = false}
+            if (x > 240) {canMoveLeft = true}
+            else {canMoveLeft = false}
+
+            // Move right
+            if (event.key == "ArrowRight" && canMoveRight || event.key == "d" && canMoveRight || event.key == "D" && canMoveRight) { x = x + step; }
+            
+            // Move left
+            if (event.key == "ArrowLeft" && canMoveLeft || event.key == "a" && canMoveLeft || event.key == "A" && canMoveLeft) { x = x - step; }
+            
+            // Retry
+            if (event.key == "Enter") { window.location.reload(); }
+        }
+
+        // Obstacle function
+        function spawnObstacle() {
+            // Pick a random obstacle
+            const randomIndex = Math.floor(Math.random() * obstacleTemplates.length);
+            const template = obstacleTemplates[randomIndex];
+
+            obstacles.push({
+                ...template,
+                y: -template.height
+            });
+
+        }
+
+        function endGame() {
+            ctx.fillStyle = "black";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // You died
+            ctx.fillStyle = "red";
+            ctx.font = "100px Helvetica";
+            ctx.fillText("You died " + score, 100, 400);
+            document.getElementById("myBtn").hidden = false;
+            document.getElementById('myBtn').addEventListener('click', () => {
+                window.location.reload();
+            });
+
+            clearInterval(loop);
+            clearInterval(timer);
+            clearRect(0, 0, canvas.width, canvas.height);
+            beginPath();
+        }
+
+        function Update() {
+            frameCount++;
+
+            // Spawn a new obstacle periodically
+            if (frameCount % spawnInterval === 0) {
+            spawnObstacle();
+            }
+
+            // Move obstacles down and remove off-screen ones
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                const obs = obstacles[i];
+
+                // Move down
+                obs.y += obstacleSpeed;
+
+                // Remove obstacle once it passes the bottom edge
+                if (obs.y > canvas.height) {
+                obstacles.splice(i, 1);
+                }
+            }      
+
+            // Scroll background
+            bgy += scrollSpeed;
+
+            if (bgy >= (canvas.height * 2)) {
+                bgy = bgy - (canvas.height * 2);
+            }
+
+            for (const obs of obstacles) {
+                if (x < obs.x + obs.width &&
+                    x > obs.x &&
+                    y < obs.y + obs.height &&
+                    y > obs.y) {
+                        endGame();
+                }
+            }
+        }     
+
+        function Draw()
+        {
+            // Erase
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw everything
+            // Background
+            if (areatime == 150) {
+                areatime = 0;
+                if ( area == 1 ) {
+                    area = 2;
+                }
+                else if ( area == 2 ) {
+                    area = 3;
+                }
+                else if ( area == 3 ) {
+                    area = 1;
+                }
+            }
+
+            if (area == 1) {
+                citybg.onload = ctx.drawImage(citybg, 0, bgy, canvas.width, canvas.height * 2);
+                citybg.onload = ctx.drawImage(citybg, 0, bgy - (canvas.height * 2), canvas.width, canvas.height * 2);
+            }
+            else if (area == 2) {
+                forestbg.onload = ctx.drawImage(forestbg, 0, bgy, canvas.width, canvas.height * 2);
+                forestbg.onload = ctx.drawImage(forestbg, 0, bgy - (canvas.height * 2), canvas.width, canvas.height * 2);
+            }
+            else if (area == 3) {
+                desertbg.onload = ctx.drawImage(desertbg, 0, bgy, canvas.width, canvas.height * 2);
+                desertbg.onload = ctx.drawImage(desertbg, 0, bgy - (canvas.height * 2), canvas.width, canvas.height * 2);
+            }
+
+            // Road
+            ctx.fillStyle = "#626262";
+            ctx.fillRect(200, 0, 400, 800);
+
+            // Player
+            img.onload = ctx.drawImage(img, x, y, 80, 150); 
+
+            // Obstacles
+            for (const obs of obstacles) {
+            ctx.fillStyle = obs.color;
+            ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+            }
+            
+            // Score
+            ctx.fillStyle = "black"
+            ctx.fillRect(15, 15, 180, 40)
+            ctx.fillStyle = "white";
+            ctx.font = "30px Helvetica";
+            ctx.fillText("Score: " + score, 20, 45);
+        }
+
+        function gameLoop() {
+                Update();
+                Draw(); 
+        }
+
+    </script>
+</body>
+
+</html>
