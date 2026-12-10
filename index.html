@@ -112,6 +112,7 @@ body {
 
         // Player variables
         var img;
+        var carcrash01;
         var x = 360;
         var y = 400;
         var step = 120;
@@ -185,6 +186,9 @@ body {
             // Show player
             img = new Image();
             img.src = "car (final).png";
+              
+            carcrash01 = new Image();
+            carcrash01.src = "car crash 01.png";
 
             //Show background
             citybg = new Image();
@@ -243,6 +247,7 @@ body {
         }
 
         function endGame() {
+            ctx.drawImage(img, x, y, 80, 150)
             ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             gameoverImg.onload = ctx.drawImage(gameoverImg, 250, 300, 300, 300)
