@@ -118,6 +118,7 @@ body {
         var step = 120;
         var canMoveLeft = Boolean
         var canMoveRight = Boolean
+        var crashsfx = new Audio('car crash sfx.mp3')
 
         // Obstacle variables
         const roadblock = new Image();
@@ -303,6 +304,7 @@ body {
                     x > obs.x &&
                     y < obs.y + obs.height &&
                     y > obs.y) {
+                        crashsfx.play()
                         img = carcrash01;
                         endGame();
                 }
